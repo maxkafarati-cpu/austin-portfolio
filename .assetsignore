@@ -1,0 +1,13 @@
+.claude
+node_modules
+server.js
+build-seo.js
+README.md
+wrangler.jsonc
+wrangler.toml.example
+.assetsignore
+wrangler.jsonc.example
+.wrangler
+worker
+.git
+.gitignore

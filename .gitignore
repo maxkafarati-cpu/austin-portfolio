@@ -1,0 +1,8 @@
+.wrangler/
+.claude/
+node_modules/
+*.log
+*.zip
+.env
+.env.*
+.dev.vars

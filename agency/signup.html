@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign up — AllExpert Studio</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="agency.css">
+</head>
+<body>
+<main>
+
+<section class="wrap auth">
+  <span class="eb">Join the roster</span>
+  <h1>Create your freelancer account</h1>
+  <p class="s">Sign up, fill in your profile, and submit it for review. Once the agency approves it, you appear on the roster.</p>
+  <form class="card" id="f" novalidate>
+    <label>Full name<input name="name" autocomplete="name" required maxlength="80"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Password (8+ characters)<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <div class="err" id="er" hidden></div>
+    <button class="btn dark" type="submit" style="justify-content:center">Create account</button>
+    <p class="note">Already have an account? <a class="acc" href="login.html">Log in</a></p>
+  </form>
+</section>
+</main>
+<script src="../js/data.js"></script>
+<script src="agency.js"></script>
+<script>
+
+const f=document.getElementById('f'),er=document.getElementById('er');
+f.onsubmit=async e=>{e.preventDefault();er.hidden=true;const b=f.querySelector('button');b.disabled=true;b.textContent='Creating…';
+  try{const d=await api('signup',{method:'POST',body:{name:f.elements.name.value,email:f.elements.email.value,password:f.elements.password.value}});location.href=d.role==='admin'?'admin.html':'dashboard.html'}
+  catch(x){er.textContent=x.message;er.hidden=false;b.disabled=false;b.textContent='Create account'}};
+getMe().then(d=>{if(d.user)location.href='dashboard.html'});
+</script>
+</body>
+</html>

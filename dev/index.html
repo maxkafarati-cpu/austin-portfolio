@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--seo-->
+<title>Mobile Apps, Shopify Liquid &amp; Game Development | Austin K.</title>
+<meta name="description" content="Interactive mobile app prototypes, Shopify Liquid code and a playable browser game by Austin K.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="mobile app developer Nigeria, Flutter app, React Native app, Shopify Liquid code, Shopify theme developer, browser game developer, HTML5 game">
+<meta name="author" content="Austin K.">
+<meta name="geo.region" content="NG-LA"><meta name="geo.placename" content="Lagos, Nigeria"><meta name="geo.position" content="6.5244;3.3792"><meta name="ICBM" content="6.5244, 3.3792">
+<meta name="language" content="en"><meta property="og:locale" content="en_NG">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Austin K.">
+<meta property="og:title" content="Mobile Apps, Shopify Liquid &amp; Game Development | Austin K."><meta property="og:description" content="Interactive mobile app prototypes, Shopify Liquid code and a playable browser game by Austin K.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="x-default" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-ng" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-us" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-gb" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-ca" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-au" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-ae" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-za" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-gh" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-ke" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-in" href="https://allexpertstudio.maxkafarati.workers.dev/dev/"><link rel="alternate" hreflang="en-sg" href="https://allexpertstudio.maxkafarati.workers.dev/dev/">
+<link rel="canonical" href="https://allexpertstudio.maxkafarati.workers.dev/dev/">
+<meta property="og:url" content="https://allexpertstudio.maxkafarati.workers.dev/dev/">
+<meta property="og:image" content="https://allexpertstudio.maxkafarati.workers.dev/assets/austin.png">
+<!--/seo-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../css/base.css">
+<style>
+body{padding-top:52px}
+.hero{min-height:78vh;display:grid;align-items:center;position:relative;overflow:hidden;padding:80px 0;background:radial-gradient(ellipse at 70% 40%,#241a4a,#06060a 65%)}
+.hero h1{font-size:clamp(40px,7vw,100px);margin:18px 0}
+.hero .floaters span{position:absolute;font-size:44px;animation:fl 7s ease-in-out infinite;opacity:.8}
+@keyframes fl{50%{transform:translateY(-26px) rotate(10deg)}}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:60px;perspective:1400px}
+.pwrap{text-align:center}.pwrap h3{font-size:28px;margin-top:22px}.pwrap p{color:var(--mut);font-size:14px}
+.phone{width:min(290px,80vw);height:590px;margin:0 auto;border-radius:44px;background:#0d0d12;padding:11px;border:2px solid #2a2a36;box-shadow:0 50px 100px -30px var(--c),inset 0 0 0 2px #000;position:relative;transition:transform .3s}
+.phone:before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:14px;background:#000;z-index:5}
+.scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0a0a10;position:relative;text-align:left;font-size:13px;padding:50px 16px 70px}
+.scr h4{font:600 22px 'Syne';margin-bottom:4px}.scr small{color:var(--mut)}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:62px;background:#0f0f16;border-top:1px solid #ffffff12;display:flex;justify-content:space-around;align-items:center;font-size:20px}
+.tabbar span{opacity:.4;transition:.3s;cursor:pointer}.tabbar span.on{opacity:1;filter:drop-shadow(0 0 8px var(--c))}
+.chipr{display:flex;gap:8px;margin:14px 0;overflow:hidden}.chipr span{padding:7px 14px;border-radius:99px;background:#ffffff12;white-space:nowrap;cursor:pointer;transition:.3s}.chipr span.on{background:var(--c);color:#000;font-weight:700}
+.rest{display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:#ffffff0a;margin-bottom:10px;animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.rest .e{font-size:38px;width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 40%,transparent),#ffffff0a);display:grid;place-items:center}
+.rest b{display:block}.rest .plus{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--c);color:#000;font-weight:600;font-size:18px}
+.badge{position:absolute;top:48px;right:18px;min-width:26px;height:26px;border-radius:13px;background:var(--c);color:#000;font:600 13px/26px Inter;text-align:center;transition:.3s}
+.badge.pop{transform:scale(1.4)}
+.banner{border-radius:22px;padding:18px;background:linear-gradient(120deg,var(--c),#ff4fa3);color:#000;font-weight:700;margin-top:14px;position:relative;overflow:hidden}.banner:after{content:"🍔";position:absolute;right:-6px;bottom:-14px;font-size:84px;animation:fl 4s infinite}
+.ring{width:170px;height:170px;margin:12px auto;position:relative}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:14;stroke-linecap:round}.ring .bg{stroke:#ffffff14}.ring .fg{stroke:var(--c);stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px var(--c))}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 34px 'Syne'}.ring b small{display:block;font:500 10px 'JetBrains Mono';text-align:center}
+.bars{display:flex;gap:8px;align-items:end;height:90px;margin:14px 0}.bars i{flex:1;border-radius:6px;background:linear-gradient(var(--c),#ffffff10);height:4px;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.act{width:100%;padding:13px;border-radius:16px;background:var(--c);color:#000;font-weight:600;margin-top:6px;transition:.3s}.act:active{transform:scale(.96)}
+.card2{border-radius:22px;padding:20px;height:150px;background:linear-gradient(135deg,var(--c),#6d5bff);color:#000;position:relative;overflow:hidden}.card2 b{font:600 26px 'Syne';display:block;margin-top:24px}.card2:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#ffffff33;right:-40px;top:-50px}
+.av{display:flex;gap:12px;margin:16px 0}.av span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#ffffff14;cursor:pointer;transition:.3s}.av span:hover,.av span.on{background:var(--c);transform:translateY(-4px)}
+.tx{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff10}.tx small{display:block}
+.toast{position:absolute;left:16px;right:16px;bottom:78px;padding:12px;border-radius:14px;background:var(--c);color:#000;font-weight:700;text-align:center;transform:translateY(120px);transition:.5s}.toast.show{transform:none}
+.liq{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;margin-top:50px;align-items:stretch}
+.editor{background:#0a0d14;border-radius:22px;border:1px solid var(--line);overflow:hidden;font:13px/1.8 'JetBrains Mono',monospace}.editor .tb{padding:12px 18px;background:#10151f;color:#8b94a8;display:flex;gap:7px;align-items:center}.editor .tb i{width:11px;height:11px;border-radius:50%}
+.editor pre{padding:18px 22px;min-height:360px;white-space:pre-wrap;color:#c9d1e0}.k1{color:#ff79c6}.k2{color:#96bf48}.k3{color:#7dd3fc}.k4{color:#e8c26a}
+.pv{border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,#101018,#0a0a10);padding:26px;display:grid;place-items:center;position:relative}
+.pc{width:260px;border-radius:22px;background:#fff;color:#111;overflow:hidden;box-shadow:0 40px 80px -30px #96bf48;transform:scale(.0);transition:.8s cubic-bezier(.2,1.4,.3,1)}.pc.on{transform:none}
+.pc .im{height:200px;display:grid;place-items:center;font-size:90px;background:linear-gradient(135deg,#e8f5d4,#c6e3a0)}.pc .bd{padding:16px}.pc s{color:#999;margin-right:8px}.pc b{font-size:20px}.pc button{width:100%;margin-top:12px;padding:12px;border-radius:12px;background:#111;color:#fff;font-weight:700}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.gamebox{margin-top:50px;position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#05050b}
+#gm{width:100%;display:block;aspect-ratio:960/360;cursor:pointer;touch-action:manipulation}
+.gui{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;font:700 14px 'JetBrains Mono';pointer-events:none;text-shadow:0 0 10px #46e6ff}
+.reels3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+@media(max-width:960px){.phones,.liq,.reels3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="floaters"><span style="left:8%;top:22%">📱</span><span style="left:84%;top:18%;animation-delay:-2s">🛍️</span><span style="left:76%;top:68%;animation-delay:-4s">🎮</span><span style="left:12%;top:72%;animation-delay:-1s">{ }</span></div>
+<div class="wrap"><span class="eyebrow">Portfolio 03</span><h1 class="disp">Apps. <span class="gold">Liquid.</span><br>Games.</h1><p class="lead" style="color:var(--mut);max-width:560px;font-size:19px">Mobile apps you can tap, Shopify Liquid you can read, and a game you can play — right here.</p><div style="display:flex;gap:12px;margin-top:30px;flex-wrap:wrap"><a class="btn gold" href="#apps">Mobile apps</a><a class="btn ghost" href="#liquid">Liquid code</a><a class="btn ghost" href="#game">Play the game</a></div></div></section>
+
+<section class="sec wrap" id="apps"><span class="eyebrow">Mobile app development</span><h2 class="disp">Tap them. <span class="gold">They're alive.</span></h2><p class="lead">Three interactive app prototypes — built with Flutter and React Native patterns, smooth animation and real UX flow.</p>
+<div class="phones">
+ <div class="pwrap rv"><div class="phone" style="--c:#fb923c" data-tilt><div class="scr" id="a1"></div></div><h3 class="disp">RushEats</h3><p>Food delivery · Flutter</p></div>
+ <div class="pwrap rv"><div class="phone" style="--c:#84cc16" data-tilt><div class="scr" id="a2"></div></div><h3 class="disp">FitPulse</h3><p>Fitness tracker · React Native</p></div>
+ <div class="pwrap rv"><div class="phone" style="--c:#38bdf8" data-tilt><div class="scr" id="a3"></div></div><h3 class="disp">PayLink</h3><p>Wallet &amp; transfers · Flutter</p></div>
+</div></section>
+
+<section class="sec wrap" id="liquid" style="background:transparent"><span class="eyebrow">Shopify Liquid code</span><h2 class="disp">Code that <span class="gold">sells.</span></h2><p class="lead">Custom sections, product cards, cart drawers, metafield-driven UI and checkout polish — written in clean Liquid.</p>
+<div class="liq"><div class="editor rv"><div class="tb"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:12px">sections/featured-product.liquid</span></div><pre id="code"></pre></div>
+<div class="pv rv"><div class="pc" id="pc"><div class="im">👟</div><div class="bd"><h4 class="disp" style="font-size:20px">Phantom Runner</h4><div style="margin-top:6px"><s>$220</s><b>$180</b></div><button id="addb">Add to cart</button></div></div><span class="pill" style="position:absolute;top:16px;left:16px">LIVE PREVIEW</span></div></div>
+<div class="tags"><span class="pill">Custom sections</span><span class="pill">Metafields</span><span class="pill">Cart drawer</span><span class="pill">Upsells</span><span class="pill">Predictive search</span><span class="pill">Theme speed</span><span class="pill">Checkout UI</span></div></section>
+
+<section class="sec wrap" id="game"><span class="eyebrow">Game development</span><h2 class="disp">Neon <span class="gold">Runner</span></h2><p class="lead">A playable prototype. Press <b>Space</b>, <b>↑</b> or tap to jump — beat your best score.</p>
+<div class="gamebox"><canvas id="gm" width="960" height="360"></canvas><div class="gui"><span id="sc">SCORE 0</span><span id="hi">BEST 0</span></div></div></section>
+
+<section class="sec wrap" style="padding-top:20px"><span class="eyebrow">AI video</span><h2 class="disp">Trailers for <span class="gold">everything.</span></h2><div class="reels3"><div class="card" id="v1"></div><div class="card" id="v2"></div><div class="card" id="v3"></div></div></section>
+<footer class="ft"><div class="wrap"><a href="../index.html" style="color:var(--gold)">← Back to the Universe</a> · <a id="wa" target="_blank" style="color:var(--gold)">Hire Austin</a></div></footer>
+
+<script src="../js/data.js"></script><script src="../js/common.js"></script>
+<script>
+UI.backbar('Apps · Liquid · Games','');wa.href=AK.whatsapp;
+Reel.mount(v1,{type:'ai',color:'#8b5cf6',badge:'AI TRAILER',video:''});Reel.mount(v2,{type:'phone',color:'#fb923c',badge:'APP PROMO',video:''});Reel.mount(v3,{type:'ai',color:'#46e6ff',badge:'AI AD',video:''});
+const $=id=>document.getElementById(id);
+/* ---- RushEats */
+(function(){const a=$('a1');let n=0;const R=[['🍔','Smash Burger','4.9 · 12 min'],['🍕','Wood Fire Pizza','4.8 · 18 min'],['🍣','Sushi Roll Set','4.9 · 22 min'],['🌮','Street Tacos','4.7 · 15 min'],['🥗','Green Bowl','4.8 · 10 min']];
+a.innerHTML=`<span class="badge" id="bd">0</span><h4>Hungry, Austin?</h4><small>Deliver to Phase 1</small><div class="banner">Free delivery<br><small style="color:#000a">on your first 3 orders</small></div><div class="chipr"><span class="on">All</span><span>Burgers</span><span>Pizza</span><span>Sushi</span></div><div id="rl"></div><div class="tabbar"><span class="on">🏠</span><span>🔍</span><span>🧾</span><span>👤</span></div>`;
+const rl=a.querySelector('#rl');rl.innerHTML=R.slice(0,3).map((r,i)=>`<div class="rest" style="animation-delay:${i*.12}s"><div class="e">${r[0]}</div><div><b>${r[1]}</b><small>${r[2]}</small></div><button class="plus">+</button></div>`).join('');
+a.addEventListener('click',e=>{if(e.target.classList.contains('plus')){n++;const b=$('bd');b.textContent=n;b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),250)}
+ if(e.target.parentElement.classList.contains('chipr')){a.querySelectorAll('.chipr span').forEach(s=>s.classList.remove('on'));e.target.classList.add('on');const k=Math.floor(Math.random()*3);rl.innerHTML=[R[(k)%5],R[(k+1)%5],R[(k+3)%5]].map((r,i)=>`<div class="rest" style="animation-delay:${i*.12}s"><div class="e">${r[0]}</div><div><b>${r[1]}</b><small>${r[2]}</small></div><button class="plus">+</button></div>`).join('')}
+ if(e.target.parentElement.classList.contains('tabbar')){a.querySelectorAll('.tabbar span').forEach(s=>s.classList.remove('on'));e.target.classList.add('on')}})})();
+/* ---- FitPulse */
+(function(){const a=$('a2');a.innerHTML=`<h4>Today</h4><small>Keep the streak alive 🔥</small><div class="ring"><svg width="170" height="170"><circle class="bg" cx="85" cy="85" r="70"/><circle class="fg" id="fg" cx="85" cy="85" r="70"/></svg><b><span id="st">0</span><small>/ 10,000<br>STEPS</small></b></div><div class="bars" id="bars"></div><div style="display:flex;justify-content:space-between;color:var(--mut);font-size:11px"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><button class="act" id="wk">▶ Start workout</button><div class="tabbar"><span class="on">📊</span><span>🏃</span><span>🥗</span><span>👤</span></div>`;
+const vals=[40,70,55,90,65,80,30];$('bars').innerHTML=vals.map(()=>'<i></i>').join('');
+const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();$('fg').style.strokeDashoffset=440*(1-.72);let s=0;const iv=setInterval(()=>{s+=180;$('st').textContent=Math.min(s,7240).toLocaleString();if(s>=7240)clearInterval(iv)},25);a.querySelectorAll('.bars i').forEach((b,i)=>setTimeout(()=>b.style.height=vals[i]+'%',i*90))},{threshold:.5});io.observe(a);
+let run=false,sec=0,tm;$('wk').onclick=()=>{run=!run;if(run){tm=setInterval(()=>{sec++;$('wk').textContent='■ '+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000)}else{clearInterval(tm);sec=0;$('wk').textContent='▶ Start workout'}}})();
+/* ---- PayLink */
+(function(){const a=$('a3');let bal=12480.5;a.innerHTML=`<h4>PayLink</h4><small>Good evening 👋</small><div class="card2" style="margin-top:14px"><small style="color:#000a">Balance</small><b id="bl">$12,480.50</b></div><div class="av"><span>🧑🏾</span><span>👩🏽</span><span>👨🏻</span><span>＋</span></div><button class="act" id="snd">Send $250</button><div style="margin-top:14px"><div class="tx"><span>🎬 Streaming<small>Today</small></span><b>-$14</b></div><div class="tx"><span>💼 Fiverr payout<small>Yesterday</small></span><b style="color:#7CFF6B">+$420</b></div></div><div class="toast" id="ts">✓ Sent successfully</div><div class="tabbar"><span class="on">💳</span><span>↔️</span><span>📈</span><span>👤</span></div>`;
+let to=0;a.querySelectorAll('.av span').forEach(s=>s.onclick=()=>{a.querySelectorAll('.av span').forEach(x=>x.classList.remove('on'));s.classList.add('on');to=1});
+$('snd').onclick=()=>{if(!to){a.querySelector('.av span').click()}bal-=250;$('bl').textContent='$'+bal.toLocaleString(undefined,{minimumFractionDigits:2});$('ts').classList.add('show');setTimeout(()=>$('ts').classList.remove('show'),1600)}})();
+/* ---- Liquid typing */
+(function(){const src=`{% comment %} Austin K. — featured product {% endcomment %}
+{%- assign p = section.settings.product -%}
+<div class="product-card" data-id="{{ p.id }}">
+  {% for media in p.media limit: 1 %}
+    {{ media | image_url: width: 800 | image_tag: loading: 'lazy' }}
+  {% endfor %}
+  <h3>{{ p.title }}</h3>
+  {% if p.compare_at_price > p.price %}
+    <s>{{ p.compare_at_price | money }}</s>
+    <span>Save {{ p.compare_at_price | minus: p.price | money }}</span>
+  {% endif %}
+  <b>{{ p.price | money }}</b>
+  <button onclick="Cart.add({{ p.selected_or_first_available_variant.id }})">
+    {{ 'products.add_to_cart' | t }}
+  </button>
+</div>
+{% schema %}{ "name": "Featured product" }{% endschema %}`;
+const hl=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\{\{.*?\}\}|\{%-?.*?-?%\})/g,m=>m.startsWith('{{')?'<span class="k4">'+m+'</span>':'<span class="k1">'+m+'</span>').replace(/(&lt;\/?[a-z0-9]+)/g,'<span class="k3">$1</span>').replace(/(&quot;|")([^"<]*?)(")/g,'<span class="k2">"$2"</span>');
+const el=$('code');let i=0,started=false;function tick(){i+=3;el.innerHTML=hl(src.slice(0,i))+'<span style="background:#e8c26a;color:#e8c26a">▌</span>';if(i<src.length)setTimeout(tick,18);else{$('pc').classList.add('on')}}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!started){started=true;tick();o.disconnect()}},{threshold:.3}).observe(el);
+$('addb').onclick=function(){this.textContent='✓ Added';setTimeout(()=>this.textContent='Add to cart',1200)}})();
+/* ---- Neon Runner */
+(function(){const c=$('gm'),x=c.getContext('2d'),W=960,H=360,G=290;let best=+(localStorage.getItem('ak_best')||0);$('hi').textContent='BEST '+best;
+let s,over=true,started=false;function reset(){s={y:G-40,vy:0,on:true,ob:[],t:0,sp:6,sc:0,cd:60,part:[]};over=false}
+function jump(){if(over){reset();return}if(s.on){s.vy=-13.6;s.on=false;for(let i=0;i<8;i++)s.part.push({x:120,y:G,vx:(Math.random()-.5)*4,vy:-Math.random()*3,l:20})}}
+addEventListener('keydown',e=>{if(['Space','ArrowUp'].includes(e.code)){if(document.activeElement===document.body&&inView){e.preventDefault();jump()}}});c.addEventListener('pointerdown',jump);
+let inView=false;new IntersectionObserver(e=>inView=e[0].isIntersecting).observe(c);
+function draw(){x.fillStyle='#07071a';x.fillRect(0,0,W,H);const t=s?s.t:0;
+ for(let i=0;i<40;i++){x.fillStyle=`rgba(255,255,255,${.2+(i%5)/10})`;x.fillRect((i*97-t*(.3+(i%3)*.3))%W+(t?0:0)+(((i*97-t*(.3+(i%3)*.3))%W)<0?W:0),(i*53)%200,2,2)}
+ const sx=(t*1.4)%80;x.strokeStyle='#ff4fa355';x.lineWidth=1;x.beginPath();for(let i=0;i<14;i++){x.moveTo(i*80-sx,G);x.lineTo(i*80-sx-(i*80-sx-W/2)*.6,H)}for(let j=0;j<6;j++){const yy=G+Math.pow(j/6,1.7)*(H-G);x.moveTo(0,yy);x.lineTo(W,yy)}x.stroke();
+ x.fillStyle='#46e6ff';x.shadowColor='#46e6ff';x.shadowBlur=18;x.fillRect(0,G,W,3);x.shadowBlur=0;
+ for(let i=0;i<4;i++){const bx=((i*320-t*.5)%1280+1280)%1280-160,bh=60+(i*37)%90;x.fillStyle='#10102a';x.fillRect(bx,G-bh,90,bh);x.fillStyle='#ffffff18';for(let k=0;k<bh/14;k++)x.fillRect(bx+10,G-bh+8+k*14,70,3)}
+ if(!s)return;
+ s.part.forEach(p=>{x.fillStyle=`rgba(70,230,255,${p.l/20})`;x.fillRect(p.x,p.y,4,4)});
+ x.save();x.translate(120,s.y);x.rotate(s.on?0:s.vy*.04);x.shadowColor='#e8c26a';x.shadowBlur=22;x.fillStyle='#e8c26a';x.fillRect(-20,-20,40,40);x.shadowBlur=0;x.fillStyle='#07071a';x.fillRect(2,-8,8,8);x.fillStyle='#fff';x.fillRect(-20,-20,40,5);x.restore();
+ s.ob.forEach(o=>{x.shadowColor='#ff4fa3';x.shadowBlur=18;x.fillStyle='#ff4fa3';x.beginPath();x.moveTo(o.x,G);x.lineTo(o.x+o.w/2,G-o.h);x.lineTo(o.x+o.w,G);x.fill();x.shadowBlur=0});
+ if(over){x.fillStyle='#000a';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='600 44px Syne,sans-serif';x.fillText(started?'GAME OVER':'NEON RUNNER',W/2,150);x.font='600 16px JetBrains Mono,monospace';x.fillStyle='#e8c26a';x.fillText(started?'Score '+Math.floor(s.sc)+' — tap / Space to retry':'Tap or press Space to start',W/2,190);x.textAlign='left'}}
+function step(){if(s&&!over){s.t+=s.sp;s.sc+=s.sp*.05;s.sp=Math.min(15,6+s.sc/70);s.vy+=.78;s.y+=s.vy;if(s.y>=G-20){s.y=G-20;s.vy=0;s.on=true}
+ s.cd--;if(s.cd<=0){s.ob.push({x:W+20,w:34+Math.random()*24,h:40+Math.random()*34});s.cd=Math.max(34,70+Math.random()*60-s.sp*3)}
+ s.ob.forEach(o=>o.x-=s.sp);s.ob=s.ob.filter(o=>o.x>-80);s.part.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l--});s.part=s.part.filter(p=>p.l>0);
+ for(const o of s.ob){const cx=o.x+o.w/2;if(120+14>o.x+o.w*.2&&120-14<o.x+o.w*.8&&s.y+18>G-o.h*.78){over=true;started=true;if(s.sc>best){best=Math.floor(s.sc);localStorage.setItem('ak_best',best);$('hi').textContent='BEST '+best}}}
+ $('sc').textContent='SCORE '+Math.floor(s.sc)}
+ draw();requestAnimationFrame(step)}
+reset();over=true;step()})();
+UI.reveal();UI.tilt();
+</script>
+<script>(function(){const s=new URLSearchParams(location.search).get("shot");if(!s)return;document.querySelectorAll("section").forEach(x=>{if(x.id!==s)x.style.display="none"});const st=document.createElement("style");st.textContent=".rv{opacity:1!important;transform:none!important}";document.head.appendChild(st)})();</script>
+</body>
+</html>

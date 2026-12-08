@@ -1,0 +1,15 @@
+{
+  // Deploy:  npx wrangler deploy
+  "name": "allexpertstudio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "allexpert-agency", "database_id": "02f06ad0-7470-4a10-9675-79964390ab86" }
+  ],
+  "preview_urls": false
+}

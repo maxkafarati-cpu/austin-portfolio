@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--seo-->
+<title>Contact — AllExpert Studio Agency</title>
+<meta name="description" content="Send your project details to AllExpert Studio and get matched with the right freelancer.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Austin K.">
+<meta name="geo.region" content="NG-LA"><meta name="geo.placename" content="Lagos, Nigeria"><meta name="geo.position" content="6.5244;3.3792"><meta name="ICBM" content="6.5244, 3.3792">
+<meta name="language" content="en"><meta property="og:locale" content="en_NG">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Austin K.">
+<meta property="og:title" content="Contact — AllExpert Studio Agency"><meta property="og:description" content="Send your project details to AllExpert Studio and get matched with the right freelancer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="x-default" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-ng" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-us" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-gb" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-ca" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-au" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-ae" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-za" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-gh" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-ke" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-in" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact"><link rel="alternate" hreflang="en-sg" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact">
+<link rel="canonical" href="https://allexpertstudio.maxkafarati.workers.dev/agency/contact">
+<meta property="og:url" content="https://allexpertstudio.maxkafarati.workers.dev/agency/contact">
+<meta property="og:image" content="https://allexpertstudio.maxkafarati.workers.dev/assets/austin.png">
+<!--/seo-->
+
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="agency.css">
+</head>
+<body>
+<main>
+
+<section class="wrap hero" style="text-align:left;padding-bottom:10px">
+  <span class="eb">Contact</span>
+  <h1 style="margin-left:0">Tell us about <span class="acc">your project</span></h1>
+  <p style="margin:0">Fill this in and it opens in WhatsApp or your email, ready to send. We reply fast.</p>
+</section>
+<section class="wrap sec" style="padding-top:10px"><div class="g2" style="align-items:start">
+  <form class="card" id="cf">
+    <label>Your name<input name="name" data-label="Name" required></label>
+    <label>Email or WhatsApp number<input name="contact" data-label="Contact" required></label>
+    <label>Service<select name="service" data-label="Service"><option>Web &amp; e-commerce</option><option>Game development</option><option>AI &amp; automation</option><option>Design, 3D &amp; video</option><option>Not sure yet</option></select></label>
+    <label>Freelancer (optional)<input name="for" id="forf" data-label="Freelancer"></label>
+    <label>Budget (optional)<input name="budget" data-label="Budget" placeholder="e.g. $300"></label>
+    <label>Project details<textarea name="details" data-label="Details" required></textarea></label>
+    <label>Send by<select name="via" data-label="Sent by"><option>WhatsApp</option><option>Email</option></select></label>
+    <button class="btn dark" type="submit" style="justify-content:center">Send project details</button>
+    <p class="note ok" hidden>✓ Your message opened in a new tab — press send there.</p>
+  </form>
+  <div class="card"><h3>Other ways to reach us</h3><p style="margin:10px 0 18px">Prefer to talk directly?</p>
+    <p><a class="acc" id="wa" target="_blank" rel="noopener">WhatsApp ↗</a></p><p><a class="acc" id="em">Email</a></p><p><a class="acc" id="ph"></a></p>
+    <p style="margin-top:14px" id="loc"></p></div>
+</div></section>
+</main>
+<script src="../js/data.js"></script>
+<script src="agency.js"></script>
+<script>sendForm(document.getElementById('cf'),'Project enquiry');const q=new URLSearchParams(location.search).get('for');if(q)document.getElementById('forf').value=q;wa.href=AK.whatsapp;em.href='mailto:'+AK.email;em.textContent=AK.email;ph.href='tel:'+AK.phone;ph.textContent=AK.phone;loc.textContent=AK.location;</script>
+</body>
+</html>

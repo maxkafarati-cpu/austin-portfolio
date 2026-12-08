@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your dashboard — AllExpert Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="agency.css">
+</head>
+<body>
+<main>
+
+<section class="wrap" style="padding-top:40px">
+  <span class="eb">Your dashboard</span>
+  <h1 style="font-size:clamp(28px,3.6vw,40px);margin:10px 0 8px">Your freelancer profile</h1>
+  <p style="color:var(--mut)">Status: <span class="badge" id="st">…</span> <span id="stx" style="margin-left:6px"></span></p>
+  <div class="err" id="note" hidden style="margin-top:14px"></div>
+</section>
+<section class="wrap dash">
+  <form class="card" id="f" novalidate>
+    <div class="photo-in"><span id="phv"><span class="ph0"></span></span><label style="flex:1">Profile photo (square works best)<input type="file" id="ph" accept="image/jpeg,image/png,image/webp"></label></div>
+    <div class="row2"><label>Full name<input name="name" maxlength="80"></label><label>Title<input name="title" maxlength="100" placeholder="e.g. Shopify &amp; WordPress Developer"></label></div>
+    <div class="row2"><label>Country<input name="country" maxlength="60"></label><label>Service line<select name="line"></select></label></div>
+    <label>Skills (comma separated, up to 15)<input name="skills" placeholder="Shopify, Liquid, Roblox, n8n"></label>
+    <label>Bio<textarea name="bio" maxlength="1500" placeholder="What you do, who you help, and how you work."></textarea></label>
+    <div class="row2"><label>Portfolio link<input name="portfolio" placeholder="https://"></label><label>WhatsApp (private)<input name="whatsapp" placeholder="+234…"></label></div>
+    <div class="row2"><label>Fiverr profile<input name="fiverr" placeholder="https://www.fiverr.com/…"></label><label>Upwork profile<input name="upwork" placeholder="https://www.upwork.com/…"></label></div>
+    <div class="err" id="er" hidden></div><div class="okm" id="ok" hidden></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn line" type="button" id="save">Save draft</button><button class="btn dark" type="submit" id="sub">Submit for review</button></div>
+    <p class="note">Editing an approved profile sends it back for a quick review before changes go live.</p>
+  </form>
+  <div class="pv"><span class="eb">Preview</span><div class="ros" style="grid-template-columns:1fr;margin-top:14px" id="pv"></div></div>
+</section>
+</main>
+<script src="../js/data.js"></script>
+<script src="agency.js"></script>
+<script>
+
+const f=document.getElementById('f'),er=document.getElementById('er'),ok=document.getElementById('ok');let photo; // undefined = unchanged
+const LABEL={draft:'Draft — not yet submitted',pending:'Waiting for agency review',approved:'Live on the roster',rejected:'Not approved — see the note, update and resubmit'};
+f.elements.line.innerHTML=AGENCY.lines.map(l=>'<option>'+esc(l[0])+'</option>').join('');
+function setStatus(s,note){const b=document.getElementById('st');b.className='badge b-'+s;b.textContent=s;document.getElementById('stx').textContent=LABEL[s]||'';const n=document.getElementById('note');n.hidden=!note;n.textContent=note?'Agency note: '+note:''}
+function preview(p){const el=document.getElementById('pv');const tmp={name:f.elements.name.value||'Your name',title:f.elements.title.value||'Your title',country:f.elements.country.value,skills:f.elements.skills.value.split(',').map(s=>s.trim()).filter(Boolean),photo:photo!==undefined?photo:(p&&p.photo)||'',verified:p&&p.verified};
+  el.innerHTML='<div class="fl"><div class="ph">'+(tmp.photo?'<img src="'+esc(tmp.photo)+'" alt="">':'<span class="ini">'+esc(tmp.name[0])+'</span>')+'</div><div class="bd"><h3>'+esc(tmp.name)+(tmp.verified?'<span class="v">✓</span>':'')+'</h3><div class="r">'+esc(tmp.title)+(tmp.country?' · '+esc(tmp.country):'')+'</div><div class="tags">'+tmp.skills.slice(0,5).map(s=>'<span>'+esc(s)+'</span>').join('')+'</div></div></div>'}
+let me;
+getMe().then(d=>{if(!d.user){location.href='login.html';return}me=d.profile||{};
+  ['name','title','country','bio','portfolio','fiverr','upwork','whatsapp'].forEach(k=>f.elements[k].value=me[k]||'');f.elements.skills.value=(me.skills||[]).join(', ');if(me.line)f.elements.line.value=me.line;
+  if(me.photo)document.getElementById('phv').innerHTML='<img src="'+esc(me.photo)+'" alt="">';setStatus(me.status||'draft',me.note);preview(me)});
+f.addEventListener('input',()=>preview(me));
+document.getElementById('ph').onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const s=480,c=document.createElement('canvas');c.width=c.height=s;const k=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-k)/2,(img.height-k)/2,k,k,0,0,s,s);photo=c.toDataURL('image/jpeg',.82);document.getElementById('phv').innerHTML='<img src="'+photo+'" alt="">';preview(me);URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(file)};
+async function save(submit){er.hidden=ok.hidden=true;const b={submit};['name','title','country','line','bio','portfolio','fiverr','upwork','whatsapp','skills'].forEach(k=>b[k]=f.elements[k].value);if(photo!==undefined)b.photo=photo;
+  try{const d=await api('profile',{method:'PUT',body:b});setStatus(d.status,'');ok.textContent=submit?'Submitted! The agency will review your profile.':'Saved.';ok.hidden=false;photo=undefined}catch(x){er.textContent=x.message;er.hidden=false}}
+document.getElementById('save').onclick=()=>save(false);f.onsubmit=e=>{e.preventDefault();save(true)};
+</script>
+</body>
+</html>

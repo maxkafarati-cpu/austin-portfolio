@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — AllExpert Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="agency.css">
+</head>
+<body>
+<main>
+
+<section class="wrap" style="padding:40px 0 60px">
+  <span class="eb">Agency admin</span>
+  <h1 style="font-size:clamp(28px,3.6vw,40px);margin:10px 0 18px">Review freelancer profiles</h1>
+  <div class="tabs2" id="tb"></div>
+  <div class="adm" id="list"></div>
+</section>
+</main>
+<script src="../js/data.js"></script>
+<script src="agency.js"></script>
+<script>
+
+const tabs=[['pending','Waiting for review'],['approved','Live'],['rejected','Rejected'],['draft','Drafts'],['all','All']];let cur='pending';
+getMe().then(d=>{if(!d.user){location.href='login.html';return}if(d.user.role!=='admin'){location.href='dashboard.html';return}draw();load()});
+function draw(){document.getElementById('tb').innerHTML=tabs.map(t=>'<button data-s="'+t[0]+'" class="'+(t[0]===cur?'on':'')+'">'+t[1]+'</button>').join('');document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>{cur=b.dataset.s;draw();load()})}
+async function load(){const el=document.getElementById('list');el.innerHTML='<p style="color:var(--mut)">Loading…</p>';
+  try{const d=await api('admin/profiles?status='+cur);if(!d.profiles.length){el.innerHTML='<div class="card"><p>Nothing here yet.</p></div>';return}
+    el.innerHTML=d.profiles.map(p=>'<div class="card">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="">':'<span class="ph0"></span>')+'<div><h3>'+esc(p.name||'(no name)')+(p.verified?' <span class="v">✓</span>':'')+' <span class="badge b-'+esc(p.status)+'">'+esc(p.status)+'</span></h3><p style="color:var(--mut);font-size:14px;margin:4px 0">'+esc(p.title)+(p.country?' · '+esc(p.country):'')+(p.line?' · '+esc(p.line):'')+'</p><p style="color:var(--mut);font-size:13px">'+esc(p.email)+(p.whatsapp?' · '+esc(p.whatsapp):'')+'</p><p style="margin:10px 0;white-space:pre-line">'+esc(p.bio)+'</p><div class="tags">'+p.skills.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div><p style="font-size:13px;margin-top:10px">'+[['Portfolio',p.portfolio],['Fiverr',p.fiverr],['Upwork',p.upwork]].filter(x=>x[1]).map(x=>'<a class="acc" target="_blank" rel="noopener nofollow" href="'+esc(x[1])+'">'+x[0]+' ↗</a>').join(' · ')+'</p></div><div class="acts"><input placeholder="Note to freelancer (optional)" data-n="'+p.id+'"><button class="btn dark" data-a="approve" data-id="'+p.id+'">Approve</button><button class="btn line" data-a="reject" data-id="'+p.id+'">Reject</button><button class="btn line" data-a="'+(p.verified?'unverify':'verify')+'" data-id="'+p.id+'">'+(p.verified?'Remove tick':'Give ✓ tick')+'</button></div></div>').join('');
+    el.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await api('admin/review',{method:'POST',body:{id:b.dataset.id,action:b.dataset.a,note:(el.querySelector('[data-n="'+b.dataset.id+'"]')||{}).value||''}});load()}catch(x){alert(x.message);b.disabled=false}})}
+  catch(x){el.innerHTML='<div class="err">'+esc(x.message)+'</div>'}}
+</script>
+</body>
+</html>

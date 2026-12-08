@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--seo-->
+<title>Interior Design Showrooms — Walk-Through 3D House | Austin K.</title>
+<meta name="description" content="Six interior designs in an interactive 3D house: living room, bedroom, kitchen, office, bathroom and cinema lounge. Click a room and walk inside.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="keywords" content="interior design Lagos, 3D interior design, interior visualization Nigeria, virtual home tour, walkthrough 3D room, living room design, bedroom design, kitchen design, home office design, bathroom design, cinema room design">
+<meta name="author" content="Austin K.">
+<meta name="geo.region" content="NG-LA"><meta name="geo.placename" content="Lagos, Nigeria"><meta name="geo.position" content="6.5244;3.3792"><meta name="ICBM" content="6.5244, 3.3792">
+<meta name="language" content="en"><meta property="og:locale" content="en_NG">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Austin K.">
+<meta property="og:title" content="Interior Design Showrooms — Walk-Through 3D House | Austin K."><meta property="og:description" content="Six interior designs in an interactive 3D house: living room, bedroom, kitchen, office, bathroom and cinema lounge. Click a room and walk inside.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="x-default" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-ng" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-us" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-gb" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-ca" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-au" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-ae" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-za" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-gh" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-ke" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-in" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/"><link rel="alternate" hreflang="en-sg" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/">
+<link rel="canonical" href="https://allexpertstudio.maxkafarati.workers.dev/interiors/">
+<meta property="og:url" content="https://allexpertstudio.maxkafarati.workers.dev/interiors/">
+<meta property="og:image" content="https://allexpertstudio.maxkafarati.workers.dev/assets/austin.png">
+<!--/seo-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../css/base.css">
+<style>
+body{padding-top:52px}
+#house{position:relative;height:92vh;min-height:620px;background:radial-gradient(ellipse at 50% 30%,#1b2a3a,#07070c 70%);overflow:hidden;border-bottom:1px solid var(--line)}
+#house canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#house .ov{position:absolute;top:50px;left:0;right:0;text-align:center;pointer-events:none}
+#house .ov h1{font-size:clamp(30px,4.6vw,70px)}
+#tip{position:absolute;z-index:5;pointer-events:none;padding:12px 18px;border-radius:14px;background:#07070de6;border:1px solid var(--gold);font-weight:600;transform:translate(14px,14px);opacity:0;transition:opacity .2s;white-space:nowrap}
+#tip small{display:block;color:var(--mut);font:500 11px 'JetBrains Mono'}
+.hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font:600 12px 'JetBrains Mono';letter-spacing:.25em;color:var(--mut);pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.grid .card{padding:10px;display:block}.grid .m{padding:16px 8px 6px}.grid h3{font-size:26px;margin:8px 0 6px}.grid p{color:var(--mut);font-size:14px}
+.grid .go{display:inline-block;margin-top:14px;color:var(--gold);font-weight:600}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="house"><canvas id="c"></canvas><div class="ov"><span class="eyebrow">The Residence</span><h1 class="disp">Walk <span class="gold">inside</span></h1></div><div id="tip"></div><a class="btn gold" href="room.html?r=living&tour=1" style="position:absolute;z-index:6;left:50%;bottom:70px;transform:translateX(-50%)">▶ Play the house tour</a><div class="hint">DRAG TO ROTATE · SCROLL TO ZOOM · CLICK A ROOM TO ENTER</div></section>
+<section class="sec wrap" style="padding-top:80px"><span class="eyebrow">6 interior designs</span><h2 class="disp">Every room, <span class="gold">fully walkable.</span></h2><p class="lead">Concept, material, light — designed and presented as 360° interactive showrooms. Walk, look around, feel the space before it is built.</p><div class="grid" id="g"></div></section>
+<footer class="ft"><div class="wrap"><a href="../index.html" style="color:var(--gold)">← Back to the Universe</a></div></footer>
+<script src="../js/data.js"></script><script src="../js/common.js"></script><script src="rooms.js"></script>
+<script>
+UI.backbar('Interior Showrooms','');
+g.innerHTML=ROOMS.map((r,i)=>`<a class="card rv" href="room.html?r=${r.id}" data-tilt><div id="rr${i}"></div><div class="m"><span class="pill">${r.style.toUpperCase()}</span><h3 class="disp">${r.name}</h3><p>${r.desc}</p><span class="go">Walk inside →</span></div></a>`).join('');
+ROOMS.forEach((r,i)=>Reel.image(document.getElementById('rr'+i),'assets/shots/room-'+r.id+'.webp',{tag:'360° WALK-IN',alt:r.name+' interior design'}));UI.reveal();UI.tilt();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const host=document.getElementById('house'),cv=document.getElementById('c'),tip=document.getElementById('tip');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:innerWidth>=820});R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<820?1.25:1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.2;R.shadowMap.enabled=innerWidth>=820;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0a0e18,16,40);
+const cam=new THREE.PerspectiveCamera(42,1,.1,80);cam.position.set(0,3.6,10.5);
+const ctl=new OrbitControls(cam,cv);cv.style.touchAction='pan-y';ctl.enableDamping=true;ctl.target.set(0,1.2,0);ctl.minDistance=5;ctl.maxDistance=16;ctl.maxPolarAngle=Math.PI*.48;ctl.minAzimuthAngle=-1.1;ctl.maxAzimuthAngle=1.1;ctl.enablePan=false;
+scene.add(new THREE.HemisphereLight(0xdfeaff,0x2a2a38,1.1));scene.add(new THREE.AmbientLight(0xffffff,.7));
+const sun=new THREE.DirectionalLight(0xffe2b8,2.2);sun.position.set(6,10,8);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth<820?1024:2048,innerWidth<820?1024:2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9});scene.add(sun);
+const ground=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.MeshStandardMaterial({color:0x16301f,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.2;ground.receiveShadow=true;scene.add(ground);
+const SC=.3,GX=3.0,FH=1.28;const rooms=[];
+const layout=['living','kitchen','office','bedroom','bath','lounge'];
+layout.forEach((id,i)=>{const r=buildRoom(THREE,id,{cutaway:true}),col=i%3,row=Math.floor(i/3);r.scale.setScalar(SC);r.position.set((col-1)*GX,row*FH,0);r.userData.rid=id;r.userData.base=r.position.clone();r.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});scene.add(r);rooms.push(r)});
+const slabM=new THREE.MeshStandardMaterial({color:0xdcd6ca,roughness:.8});
+[-.1,FH-.06].forEach(y=>{const s=new THREE.Mesh(new THREE.BoxGeometry(9.8,.12,2.9),slabM);s.position.set(0,y,0);s.receiveShadow=s.castShadow=true;scene.add(s)});
+const roof=new THREE.Mesh(new THREE.BoxGeometry(10.2,.18,3.4),new THREE.MeshStandardMaterial({color:0x2b2b34,roughness:.5,metalness:.4}));roof.position.set(0,FH*2-.02,0);roof.castShadow=true;scene.add(roof);
+const roofLed=new THREE.Mesh(new THREE.BoxGeometry(10.2,.04,.04),new THREE.MeshBasicMaterial({color:0xe8c26a}));roofLed.position.set(0,FH*2-.12,1.7);scene.add(roofLed);
+const side=new THREE.MeshStandardMaterial({color:0xcfc7b8,roughness:.9});[-4.9,4.9].forEach(x=>{const w=new THREE.Mesh(new THREE.BoxGeometry(.14,FH*2,2.9),side);w.position.set(x,FH-.1,0);w.castShadow=true;scene.add(w)});
+// path + trees
+const path=new THREE.Mesh(new THREE.BoxGeometry(1.6,.04,6),new THREE.MeshStandardMaterial({color:0x8d8a84}));path.position.set(0,-.18,4.6);scene.add(path);
+for(let i=0;i<14;i++){const a=i*1.9,r=7+(i%3)*2.5,x=Math.cos(a)*r*1.2,z=Math.sin(a)*r*.6+5;if(Math.abs(x)<8&&z>-1)continue;const t=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,.7),new THREE.MeshStandardMaterial({color:0x4a3322}));tr.position.y=.15;const lf=new THREE.Mesh(new THREE.ConeGeometry(.5,1.4,10),new THREE.MeshStandardMaterial({color:0x1f6b3a,roughness:1}));lf.position.y=1.1;t.add(tr,lf);t.position.set(x,-.2,z);t.castShadow=true;scene.add(t)}
+function rs(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<800?62:42;cam.updateProjectionMatrix()}rs();addEventListener('resize',rs);
+const ray=new THREE.Raycaster(),m=new THREE.Vector2(9,9);let hov=null,moved=0,down=null,px=0,py=0;
+host.addEventListener('pointermove',e=>{const b=host.getBoundingClientRect();m.x=((e.clientX-b.left)/b.width)*2-1;m.y=-((e.clientY-b.top)/b.height)*2+1;px=e.clientX-b.left;py=e.clientY-b.top;tip.style.left=px+'px';tip.style.top=py+'px'});
+host.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+host.addEventListener('pointerleave',()=>m.set(9,9));
+host.addEventListener('click',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;if(hov){const r=hov;host.style.transition='opacity .5s';host.style.opacity=.2;setTimeout(()=>location.href='room.html?r='+r.userData.rid,450)}});
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(host);const clk=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);if(!vis)return;const t=clk.getElapsedTime();
+  ray.setFromCamera(m,cam);const hit=ray.intersectObjects(rooms,true)[0];let h=null;if(hit){let o=hit.object;while(o&&!o.userData.rid)o=o.parent;h=o}
+  if(h!==hov){hov=h;if(h){const r=ROOMS.find(x=>x.id===h.userData.rid);tip.innerHTML=`${r.name}<small>${r.style.toUpperCase()} · CLICK TO WALK INSIDE</small>`;tip.style.opacity=1;cv.style.cursor='pointer'}else{tip.style.opacity=0;cv.style.cursor=''}}
+  rooms.forEach(r=>{const s=r===hov?SC*1.07:SC;r.scale.setScalar(r.scale.x+(s-r.scale.x)*.15);r.position.z=r.userData.base.z+(r===hov?.25:0)});
+  if(hov)hov.userData.update(t);ctl.update();R.render(scene,cam)})();
+</script>
+</body>
+</html>

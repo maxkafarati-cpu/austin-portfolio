@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!--seo-->
+<title>Orbit Studio — 3D Animation Studio Website | Austin K.</title>
+<meta name="description" content="A scroll-driven 3D animation studio website built with Three.js by Austin K.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Austin K.">
+<meta name="geo.region" content="NG-LA"><meta name="geo.placename" content="Lagos, Nigeria"><meta name="geo.position" content="6.5244;3.3792"><meta name="ICBM" content="6.5244, 3.3792">
+<meta name="language" content="en"><meta property="og:locale" content="en_NG">
+<meta name="theme-color" content="#06060a">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Austin K.">
+<meta property="og:title" content="Orbit Studio — 3D Animation Studio Website | Austin K."><meta property="og:description" content="A scroll-driven 3D animation studio website built with Three.js by Austin K.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="x-default" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-ng" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-us" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-gb" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-ca" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-au" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-ae" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-za" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-gh" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-ke" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-in" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d"><link rel="alternate" hreflang="en-sg" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d">
+<link rel="canonical" href="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d">
+<meta property="og:url" content="https://allexpertstudio.maxkafarati.workers.dev/web/anim3d">
+<meta property="og:image" content="https://allexpertstudio.maxkafarati.workers.dev/assets/austin.png">
+<!--/seo-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../css/base.css">
+<style>
+body{padding-top:52px;background:#04040a}
+#bg{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+.layer{position:relative;z-index:2}
+.n2{position:fixed;top:52px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 5vw}
+.n2 .lg{font:600 26px 'Syne';letter-spacing:.06em}.n2 ul{display:flex;gap:30px;list-style:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.s{min-height:100vh;display:flex;align-items:center;padding:100px 5vw}
+.s h1{font:600 clamp(42px,7.5vw,120px)/.88 'Syne';letter-spacing:-.05em;mix-blend-mode:difference}
+.s h2{font:600 clamp(30px,5vw,72px)/.95 'Syne';letter-spacing:-.04em}
+.s p{max-width:480px;opacity:.7;margin:20px 0 28px}
+.right{justify-content:flex-end;text-align:right}.right p{margin-left:auto}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px;max-width:720px}
+.svc div{padding:24px;border-radius:20px;border:1px solid #ffffff22;background:#0a0a1488;backdrop-filter:blur(14px);transition:.4s}.svc div:hover{transform:translateY(-6px) scale(1.02);border-color:var(--a)}
+.svc b{font:600 22px 'Syne';display:block}.svc span{font-size:13px;opacity:.6}
+.scroll{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:30;font:600 11px 'JetBrains Mono';letter-spacing:.3em;opacity:.6;animation:flt 2s infinite}
+@keyframes flt{50%{transform:translate(-50%,-8px)}}
+.reels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;width:100%}
+@media(max-width:860px){.svc,.reels{grid-template-columns:1fr}.n2 ul{display:none}}
+:root{--a:#8b5cf6}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav class="n2 layer"><div class="lg">ORBIT<span style="color:var(--a)">●</span></div><ul><li>Work</li><li>Services</li><li>Reel</li><li>Contact</li></ul></nav>
+<div class="scroll">SCROLL ↓</div>
+<div class="layer">
+  <section class="s"><div><span class="eyebrow">Concept · 3D animation studio website</span><h1>WE BUILD<br><span class="gold">WORLDS</span><br>THAT MOVE.</h1><p>Characters, products and cinematic scenes — rendered in real time, right in your browser.</p><a class="btn gold" href="#svc">What we animate</a></div></section>
+  <section class="s right" id="svc"><div><h2>Four<br><span class="gold">disciplines</span></h2><div class="svc"><div><b>Character</b><span>Rigging & performance</span></div><div><b>Product Viz</b><span>Hero renders & turntables</span></div><div><b>Motion Design</b><span>Logos, UI & explainers</span></div><div><b>Game Cinematics</b><span>Trailers & intros</span></div></div></div></section>
+  <section class="s"><div><h2>Move the<br><span class="gold">camera.</span></h2><p>The form you're watching is generated live — every pulse, ripple and colour shift is code. Scroll to morph it.</p><a class="btn ghost" id="pulse">Make it pulse</a></div></section>
+  <section class="s" style="flex-direction:column;align-items:stretch;justify-content:center"><h2 style="margin-bottom:34px">Showreel</h2><div class="reels"><div class="card" id="r1"></div><div class="card" id="r2"></div><div class="card" id="r3"></div></div></section>
+  <section class="s right"><div><h2>Let's make<br><span class="gold">yours move.</span></h2><p>Concept studio site by Austin K. — want a 3D animated website for your brand?</p><a class="btn gold" id="wa" target="_blank">Start a project</a> <a class="btn ghost" href="index.html">← Web Studio</a></div></section>
+</div>
+<script src="../js/data.js"></script><script src="../js/common.js"></script>
+<script>UI.backbar('Orbit Studio — concept showcase','3D / Three.js');wa.href=AK.whatsapp;Reel.mount(r1,{type:'ai',color:'#8b5cf6',badge:'AI REEL',video:''});Reel.mount(r2,{type:'ai',color:'#46e6ff',badge:'3D',video:''});Reel.mount(r3,{type:'game',color:'#ff4fa3',badge:'CINEMATIC',video:''});</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const cv=document.getElementById('bg'),R=new THREE.WebGLRenderer({canvas:cv,antialias:innerWidth>=820});R.setPixelRatio(Math.min(devicePixelRatio,innerWidth<820?1.25:1.75));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.z=7;
+const u={t:{value:0},p:{value:0},c1:{value:new THREE.Color('#8b5cf6')},c2:{value:new THREE.Color('#46e6ff')},amp:{value:.5}};
+const vs=`uniform float t;uniform float p;uniform float amp;varying vec3 n;varying vec3 vp;
+float h(vec3 x){return sin(x.x*2.1+t)*sin(x.y*2.3-t*1.2)*sin(x.z*2.7+t*.8);}
+void main(){n=normal;float d=h(position)*amp+h(position*2.)*amp*.4+p*.35;vec3 q=position+normal*d;vp=(modelViewMatrix*vec4(q,1.)).xyz;gl_Position=projectionMatrix*vec4(vp,1.);}`;
+const fs=`uniform vec3 c1;uniform vec3 c2;uniform float t;varying vec3 n;varying vec3 vp;
+void main(){vec3 N=normalize(cross(dFdx(vp),dFdy(vp)));float f=pow(1.-abs(dot(N,normalize(-vp))),2.2);vec3 c=mix(c1,c2,N.y*.5+.5);c=mix(c*.35,vec3(1.),f*.7)+c2*f*.6;gl_FragColor=vec4(c,1.);}`;
+const blob=new THREE.Mesh(new THREE.IcosahedronGeometry(2,innerWidth<820?22:48),new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:fs,uniforms:u,extensions:{derivatives:true}}));scene.add(blob);
+const wire=new THREE.Mesh(new THREE.IcosahedronGeometry(2.9,2),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.09}));scene.add(wire);
+const sats=[];for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.12+i*.02,16,16),new THREE.MeshBasicMaterial({color:i%2?0x46e6ff:0xff4fa3}));scene.add(m);sats.push(m)}
+const pg=new THREE.BufferGeometry(),pa=new Float32Array(1800*3);for(let i=0;i<pa.length;i++)pa[i]=(Math.random()-.5)*40;pg.setAttribute('position',new THREE.BufferAttribute(pa,3));const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.05,color:0xffffff,transparent:true,opacity:.7}));scene.add(pts);
+function rs(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}rs();addEventListener('resize',rs);
+const pal=[['#8b5cf6','#46e6ff'],['#ff4fa3','#ffb347'],['#46e6ff','#7CFF6B'],['#e8c26a','#ff4fa3'],['#8b5cf6','#ff4fa3']];
+let sc=0,mx=0,my=0,pulse=0;addEventListener('scroll',()=>{sc=scrollY/(document.body.scrollHeight-innerHeight)});addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+document.getElementById('pulse').onclick=()=>pulse=1;
+const A=new THREE.Color(),B=new THREE.Color(),clk=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const t=clk.getElapsedTime();u.t.value=t;pulse*=.95;u.p.value=pulse;u.amp.value=.35+Math.abs(Math.sin(sc*Math.PI*3))*.5;
+  const k=sc*(pal.length-1),i=Math.min(pal.length-2,Math.floor(k)),f=k-i;A.set(pal[i][0]).lerp(B.set(pal[i+1][0]),f);u.c1.value.copy(A);A.set(pal[i][1]).lerp(B.set(pal[i+1][1]),f);u.c2.value.copy(A);document.documentElement.style.setProperty('--a','#'+u.c1.value.getHexString());
+  const tx=[2.2,-2.2,2,0,-1.8][Math.min(4,Math.round(k))],tz=[0,-1,1,-2,0][Math.min(4,Math.round(k))];
+  blob.position.x+=(tx*(innerWidth>800?1:0)-blob.position.x)*.04;blob.position.z+=(tz-blob.position.z)*.04;wire.position.copy(blob.position);
+  blob.rotation.y=t*.15+sc*6;blob.rotation.x=sc*3+my*.4;wire.rotation.y=-t*.1;wire.rotation.x=t*.07;
+  sats.forEach((s,j)=>{const a=t*(.5+j*.15)+j*1.3,r=3.4+j*.35;s.position.set(blob.position.x+Math.cos(a)*r,Math.sin(a*1.3)*1.4,blob.position.z+Math.sin(a)*r)});
+  pts.rotation.y=t*.01+sc*2;cam.position.x+=(mx*1.2-cam.position.x)*.05;cam.position.y+=(-my*.8-cam.position.y)*.05;cam.lookAt(blob.position.x*.3,0,0);R.render(scene,cam)})();
+</script>
+</body>
+</html>
