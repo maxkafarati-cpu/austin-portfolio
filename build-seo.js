@@ -6,7 +6,7 @@ const base = (process.argv[2] || '').replace(/\/+$/, '');
 const NAME = 'Austin K.';
 const pages = {
   'index.html': ['Austin K. — Web Designer, Shopify & WordPress Developer, Game Dev & AI Video', 'Portfolio of Austin K.: WordPress, Wix and Shopify websites, 3D interior design showrooms, mobile apps, Shopify Liquid, Minecraft, FiveM, Cobblemon and Roblox development, and AI video. Hire on Fiverr or Upwork.'],
-  'web/index.html': ['Web Studio — WordPress, Wix & Shopify Websites | Austin K.', '13 live showcase websites by Austin K.: WordPress, Wix, Shopify and a 3D animation site, shown in an interactive 3D showroom.'],
+  'web/index.html': ['Web Studio — WordPress, Wix & Shopify Websites | Austin K.', 'Live showcase websites by Austin K.: WordPress, Wix, Shopify, 3D animation and custom code, shown in an interactive 3D showroom.'],
   'web/site.html': ['Showcase Website | Austin K.', 'Showcase website built by Austin K. on WordPress, Wix or Shopify.'],
   'web/car.html': ['Apex Motors — Luxury Car Dealership Website (WordPress) | Austin K.', 'A luxury car dealership website with a 3D car configurator, built on WordPress by Austin K.'],
   'web/bike.html': ['VoltRide — Electric Powerbike Website (WordPress) | Austin K.', 'An electric powerbike brand website with a 3D bike and ride modes, built on WordPress by Austin K.'],

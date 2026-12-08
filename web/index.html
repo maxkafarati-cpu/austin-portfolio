@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!--seo-->
 <title>Web Studio — WordPress, Wix &amp; Shopify Websites | Austin K.</title>
-<meta name="description" content="13 live showcase websites by Austin K.: WordPress, Wix, Shopify and a 3D animation site, shown in an interactive 3D showroom.">
+<meta name="description" content="Live showcase websites by Austin K.: WordPress, Wix, Shopify, 3D animation and custom code, shown in an interactive 3D showroom.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="keywords" content="WordPress website design, Wix website design, Shopify store design, ecommerce website, 3D animation website, website portfolio Lagos, web designer Nigeria, hire web developer">
 <meta name="author" content="Austin K.">
@@ -13,13 +13,14 @@
 <meta name="theme-color" content="#06060a">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Austin K.">
-<meta property="og:title" content="Web Studio — WordPress, Wix &amp; Shopify Websites | Austin K."><meta property="og:description" content="13 live showcase websites by Austin K.: WordPress, Wix, Shopify and a 3D animation site, shown in an interactive 3D showroom.">
+<meta property="og:title" content="Web Studio — WordPress, Wix &amp; Shopify Websites | Austin K."><meta property="og:description" content="Live showcase websites by Austin K.: WordPress, Wix, Shopify, 3D animation and custom code, shown in an interactive 3D showroom.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="x-default" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-ng" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-us" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-gb" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-ca" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-au" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-ae" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-za" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-gh" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-ke" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-in" href="https://allexpertstudio.maxkafarati.workers.dev/web/"><link rel="alternate" hreflang="en-sg" href="https://allexpertstudio.maxkafarati.workers.dev/web/">
 <link rel="canonical" href="https://allexpertstudio.maxkafarati.workers.dev/web/">
 <meta property="og:url" content="https://allexpertstudio.maxkafarati.workers.dev/web/">
 <meta property="og:image" content="https://allexpertstudio.maxkafarati.workers.dev/assets/austin.png">
 <!--/seo-->
+
 
 
 
@@ -63,9 +64,9 @@ body{padding-top:52px}
   <div class="info"><b id="iname">Drag to look around</b><span id="icat">CLICK ANY SCREEN TO OPEN THE SITE</span></div>
 </section>
 <section class="sec wrap" style="padding-top:80px">
-  <span class="eyebrow">All 13 builds</span>
+  <span class="eyebrow" id="allb">All builds</span>
   <h2 class="disp">Every site is <span class="gold">live &amp; clickable.</span></h2>
-  <p class="lead">5 WordPress · 3 Wix · 4 Shopify · 1 3D animation website. Click any build to open the full site.</p>
+  <p class="lead">5 WordPress · 3 Wix · 4 Shopify · 1 3D animation website, plus custom-coded sites. Click any build to open the full site.</p>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
 </section>
@@ -75,7 +76,8 @@ body{padding-top:52px}
 <script>
 UI.backbar('Web Studio');
 const href=s=>s.url||(s.file||`site.html?id=${s.id}`);
-const tabs=['All','WordPress','Wix','Shopify','3D Animation'];
+const tabs=['All','WordPress','Wix','Shopify','3D Animation','Custom Code'];
+document.getElementById('allb').textContent='All '+SITES.length+' builds';
 function render(f){
   const g=document.getElementById('grid');g.innerHTML='';
   SITES.filter(s=>f==='All'||s.platform===f).forEach(s=>{

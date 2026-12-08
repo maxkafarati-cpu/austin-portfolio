@@ -73,7 +73,9 @@ window.SITES = [
     items:[['Ethiopia Yirgacheffe','☕','$22'],['Colombia Huila','🫘','$19'],['Cold Brew Kit','🧊','$34'],['Espresso Blend','☕','$18'],['V60 Starter','🫖','$45'],['Gift Box','🎁','$60']],
     feats:[['Subscriptions','Pick grind, size and cadence.'],['Brew Guides','Content that sells beans.'],['Wholesale Portal','B2B pricing for cafés.']]},
   // ---------- 3D ANIMATION
-  {id:'orbit', file:'anim3d.html', platform:'3D Animation', name:'Orbit Studio', cat:'3D Animation Studio Website', color:'#8b5cf6', reel:'ai', video:''}
+  {id:'orbit', file:'anim3d.html', platform:'3D Animation', name:'Orbit Studio', cat:'3D Animation Studio Website', color:'#8b5cf6', reel:'ai', video:''},
+  // ---------- CUSTOM CODE (daily builds: add new ones here)
+  {id:'hearth', platform:'Custom Code', name:'Hearth & Bean', cat:'Coffee House Website', color:'#b9531f', reel:'browser', video:'', url:'https://coffee-shop.maxkafarati.workers.dev'}
 ];
 
 /* Interior design — 6 showrooms (walk inside) */

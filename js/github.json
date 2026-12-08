@@ -1,5 +1,14 @@
 [
  {
+  "name": "coffee-shop",
+  "description": "Hearth & Bean: a coffee house website concept with menu, order basket and live opening hours",
+  "language": "CSS",
+  "pushed_at": "2026-12-08T01:48:15Z",
+  "homepage": "https://coffee-shop.maxkafarati.workers.dev",
+  "html_url": "https://github.com/maxkafarati-cpu/coffee-shop",
+  "fork": false
+ },
+ {
   "name": "wordpress-projects",
   "description": "A collection of WordPress websites, themes, and plugins I have built for clients.",
   "language": "PHP",
