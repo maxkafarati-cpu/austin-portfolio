@@ -11,3 +11,4 @@ wrangler.jsonc.example
 worker
 .git
 .gitignore
+refresh-github.js
