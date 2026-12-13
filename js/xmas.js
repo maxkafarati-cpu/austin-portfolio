@@ -27,6 +27,10 @@
   .xlights::before{background-image:radial-gradient(circle 4px at 11px 7px,#ff4d4d 96%,transparent),radial-gradient(circle 4px at 77px 7px,#5ee27a 96%,transparent)}
   .xlights::after{background-image:radial-gradient(circle 4px at 44px 9px,#ffd45e 96%,transparent),radial-gradient(circle 4px at 110px 9px,#6cc6ff 96%,transparent);animation-delay:-.8s}
   @keyframes xblink{50%{opacity:.3}}
+  .xcount{display:flex;justify-content:center;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:24px 12px 11px;background:linear-gradient(180deg,#0b1d13,#12301f);color:#fff;border-bottom:1px solid #e8c26a55;font:600 13px/1.2 Inter,system-ui,sans-serif;position:relative;z-index:2}
+  .xcount .xu{display:flex;align-items:baseline;gap:4px}.xcount b{font:700 22px/1 'JetBrains Mono',monospace;color:#ffd978;font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+  .xcount small{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#a9cbb6}.xcount .xt{letter-spacing:.16em;text-transform:uppercase;font-size:11.5px;align-self:center}.xcount .xs{color:#ffd978;align-self:center}
+  @media(max-width:520px){.xcount{gap:9px;padding-top:23px}.xcount b{font-size:18px}.xcount .xs{display:none}.xcount .xt{width:100%;text-align:center;font-size:10.5px}}
   .xbar{position:fixed;left:14px;bottom:14px;z-index:96;display:flex;gap:8px;align-items:center}
   .xbar>*{padding:9px 14px;border-radius:99px;background:#12281b;color:#fff;border:1px solid #e8c26a66;font:600 12.5px/1.2 Inter,system-ui,sans-serif;box-shadow:0 10px 24px -12px #000}
   .xbar button{cursor:pointer}
@@ -56,8 +60,27 @@
       else cx.drawImage(sprite, f.x, f.y, f.r, f.r);
     }
   }
+  function countdown(bar) {
+    const year = now.getFullYear() - (now.getMonth() === 0 ? 1 : 0);
+    const christmas = Date.UTC(year, 11, 24, 23), newYear = Date.UTC(year, 11, 31, 23);   // midnight in Lagos
+    const strip = document.createElement('div'); strip.className = 'xcount'; strip.setAttribute('role', 'timer');
+    bar.insertAdjacentElement('afterend', strip);
+    let shown = '';
+    function tick() {
+      const t = Date.now();
+      const next = t < christmas ? ['to Christmas', christmas] : t < christmas + 864e5 ? ['🎄 Merry Christmas!'] : t < newYear ? ['to New Year', newYear] : ['🎉 Happy New Year!'];
+      if (next.length === 1) { strip.textContent = next[0]; return; }
+      if (shown !== next[0]) {
+        shown = next[0];
+        strip.innerHTML = '<span class="xs">✦</span>' + ['days', 'hrs', 'min', 'sec'].map(u => `<span class="xu"><b></b><small>${u}</small></span>`).join('') + `<span class="xt">${shown}</span>`;
+      }
+      const s = Math.floor((next[1] - t) / 1000);
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => strip.querySelectorAll('b')[i].textContent = String(v).padStart(2, '0'));
+    }
+    tick(); setInterval(() => { if (!document.hidden) tick(); }, 1000);
+  }
   function snow(state) {
-    on = state && !reduce;
+    on = state;
     cv.hidden = !on;
     if (on) { last = performance.now(); requestAnimationFrame(frame); }
   }
@@ -71,19 +94,17 @@
     const bar = document.querySelector('.backbar, header.an');
     if (bar) { const l = document.createElement('div'); l.className = 'xlights'; l.setAttribute('aria-hidden', 'true'); bar.appendChild(l); }
 
-    // countdown + snow switch
-    const xmas = new Date(now.getFullYear(), 11, 25), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const days = Math.round((xmas - today) / 864e5);
-    const msg = now.getMonth() === 0 ? '🎉 Happy New Year' : days > 0 ? `🎄 ${days} day${days > 1 ? 's' : ''} to Christmas` : days === 0 ? '🎄 Merry Christmas!' : '🎄 Happy holidays';
-    let want = true; try { want = localStorage.getItem('ak_snow') !== '0'; } catch (e) { }
+    // live countdown strip under the top bar (Lagos time, UTC+1)
+    if (bar) countdown(bar);
+
+    // snow switch. Devices that ask for less motion start with snow off, but can still turn it on
+    let want = !reduce; try { const s = localStorage.getItem('ak_snow'); if (s !== null) want = s === '1'; } catch (e) { }
     const x = document.createElement('div'); x.className = 'xbar';
-    // phones get the short version so the buttons don't crowd the bottom of the screen
-    const phone = innerWidth <= 520, shortMsg = now.getMonth() === 11 && days > 0 ? `🎄 ${days}d` : msg.split(' ')[0];
-    x.innerHTML = `<span title="${msg}">${phone ? shortMsg : msg}</span>` + (reduce ? '' : '<button type="button" aria-label="Turn snow on or off"></button>');
+    x.innerHTML = '<button type="button" aria-label="Turn snow on or off"></button>';
     document.body.appendChild(x);
-    const b = x.querySelector('button');
-    const label = () => { if (b) { b.textContent = phone ? (want ? '❄ On' : '❄ Off') : (want ? '❄ Snow on' : '❄ Snow off'); b.setAttribute('aria-pressed', want); } };
-    if (b) b.onclick = () => { want = !want; try { localStorage.setItem('ak_snow', want ? '1' : '0'); } catch (e) { } label(); snow(want); };
+    const b = x.querySelector('button'), phone = innerWidth <= 520;
+    const label = () => { b.textContent = phone ? (want ? '❄ On' : '❄ Off') : (want ? '❄ Snow on' : '❄ Snow off'); b.setAttribute('aria-pressed', want); };
+    b.onclick = () => { want = !want; try { localStorage.setItem('ak_snow', want ? '1' : '0'); } catch (e) { } label(); snow(want); };
     label(); snow(want);
 
     // Santa cap on the home page photo (click it)
