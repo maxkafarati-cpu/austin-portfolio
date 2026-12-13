@@ -198,7 +198,7 @@
   }
 
   // one shared navigation bar + footer on every inner page, so all pages link to each other
-  const NAV = [['Home', 'index.html'], ['Websites', 'web/index.html'], ['Interiors', 'interiors/index.html'], ['Apps & Code', 'dev/index.html'], ['Game Worlds', 'worlds/index.html'], ['Agency', 'agency/index.html'], ['Contact', 'index.html#contact']];
+  const NAV = [['Home', 'index.html'], ['Websites', 'web/index.html'], ['Interiors', 'interiors/index.html'], ['Apps & Code', 'dev/index.html'], ['Game Worlds', 'worlds/index.html'], ['Play', 'games/index.html'], ['Agency', 'agency/index.html'], ['Contact', 'index.html#contact']];
   function backbar(label, platform) {
     const here = new URL(location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname, location.origin).href.replace(/.html$/, '');
     const d = document.createElement('nav'); d.className = 'backbar'; d.setAttribute('aria-label', 'Site');
@@ -233,4 +233,6 @@
   window.Reel = { mount, image, snapshot, scenes };
   window.UI = { reveal, tilt, backbar, siteFooter, hex, rnd, ROOT };
   document.addEventListener('DOMContentLoaded', () => { reveal(); tilt(); });
+  // Christmas theme (the file itself decides whether it is the season)
+  const xm = document.createElement('script'); xm.src = ROOT + 'js/xmas.js'; document.head.appendChild(xm);
 })();

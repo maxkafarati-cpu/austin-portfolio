@@ -5,6 +5,8 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const safeUrl = u => /^https?:\/\//i.test(u || '') || /^(\.\.\/|\/api\/)/.test(u || '') ? u : '';
   window.esc = esc;
+  // Christmas theme (the file itself decides whether it is the season)
+  const xm = document.createElement('script'); xm.src = '../js/xmas.js'; document.head.appendChild(xm);
 
   // ---- API helper
   window.api = async function (path, opts = {}) {
