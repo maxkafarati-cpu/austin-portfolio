@@ -224,3 +224,11 @@ window.AGENCY = {
      skills: ['WordPress', 'Shopify', 'Wix', 'Roblox', 'FiveM', 'Minecraft', 'n8n', 'AI video'], portfolio: '../index.html'}
   ]
 };
+
+/* ===================== GAMES I BUILT ===================== */
+window.GAMES = [
+  {name:"Santa's Gift Catch", desc:'Catch gifts, dodge coal, beat your best.', href:'games/index.html#gift', img:'game-gift', tag:'Arcade'},
+  {name:'Tower Stack', desc:'One tap timing game. How high can you go?', href:'games/index.html#tower', img:'game-tower', tag:'Timing'},
+  {name:'Block Builder', desc:'A Minecraft-style 3D world you can build in.', href:'games/index.html#builder', img:'game-builder', tag:'3D sandbox'},
+  {name:'Neon Runner', desc:'Endless runner. Jump the spikes.', href:'dev/index.html#game', img:'dev-game', tag:'Runner'}
+];
