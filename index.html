@@ -342,8 +342,9 @@ form{display:grid;gap:12px}form input,form select,form textarea{width:100%;paddi
 </main>
 <a class="wa wa-l" href="#" target="_blank" rel="noopener">💬 Message me</a>
 
-<script src="js/data.js"></script>
-<script src="js/common.js"></script>
+<!-- change the ?v= number after a big update so browsers that kept old copies fetch fresh ones -->
+<script src="js/data.js?v=1213"></script>
+<script src="js/common.js?v=1213"></script>
 <script>
 (function(){
   const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
@@ -378,6 +379,7 @@ form{display:grid;gap:12px}form input,form select,form textarea{width:100%;paddi
   ROOMS.forEach(r=>items.push({g:'Interiors',n:r.name,c:r.style+' interior',k:'3D room',h:'interiors/room.html?r='+r.id,img:'room-'+r.id,o:'Walk inside →'}));
   WORLDS.forEach(w=>items.push({g:'Games',n:w.name+' world',c:w.blurb,k:'Game world',h:'worlds/index.html#'+w.id,img:'world-'+w.id,o:'Explore →'}));
   [['Mobile app prototypes','RushEats · FitPulse · PayLink','dev/index.html#apps','dev-apps'],['Shopify Liquid code','Custom sections & cart code','dev/index.html#liquid','dev-liquid'],['Neon Runner','Playable browser game','dev/index.html#game','dev-game']].forEach(a=>items.push({g:a[0]==='Neon Runner'?'Games':'Apps & Code',n:a[0],c:a[1],k:'Apps & code',h:a[2],img:a[3],o:'Open →'}));
+  const GAMES=window.GAMES||[];   // never let one missing list blank the rest of the page
   GAMES.slice(0,3).forEach(g=>items.push({g:'Games',n:g.name,c:g.desc,k:'Playable game',h:g.href,img:g.img,o:'Play now →'}));
   // featured strip: drag it, swipe it or use the arrows
   $('#film').innerHTML=[['Apex Motors','WordPress car dealership','web/car.html','car'],["Santa's Gift Catch",'My Christmas game','games/index.html#gift','game-gift'],['Hearth & Bean','Coffee house website','https://coffee-shop.maxkafarati.workers.dev','hearth'],['VoltRide Powerbikes','WordPress + 3D','web/bike.html','bike'],['Block Builder','3D browser game','games/index.html#builder','game-builder'],['Modern Luxe Living','Walk-in interior','interiors/room.html?r=living','room-living'],['Orbit Studio','3D animation website','web/anim3d.html','anim3d'],['Minecraft world','Game world in 3D','worlds/index.html#minecraft','world-minecraft']]

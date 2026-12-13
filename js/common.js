@@ -234,5 +234,5 @@
   window.UI = { reveal, tilt, backbar, siteFooter, hex, rnd, ROOT };
   document.addEventListener('DOMContentLoaded', () => { reveal(); tilt(); });
   // Christmas theme (the file itself decides whether it is the season)
-  const xm = document.createElement('script'); xm.src = ROOT + 'js/xmas.js'; document.head.appendChild(xm);
+  const xm = document.createElement('script'); xm.src = ROOT + 'js/xmas.js?v=1213'; document.head.appendChild(xm);
 })();
