@@ -1,5 +1,14 @@
 [
  {
+  "name": "kafmax",
+  "description": null,
+  "language": "JavaScript",
+  "pushed_at": "2026-12-14T01:37:19Z",
+  "homepage": "https://kafmax.maxkafarati.workers.dev",
+  "html_url": "https://github.com/maxkafarati-cpu/kafmax",
+  "fork": false
+ },
+ {
   "name": "coffee-shop",
   "description": "Hearth & Bean: a coffee house website concept with menu, order basket and live opening hours",
   "language": "CSS",

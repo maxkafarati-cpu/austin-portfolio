@@ -75,7 +75,8 @@ window.SITES = [
   // ---------- 3D ANIMATION
   {id:'orbit', file:'anim3d.html', platform:'3D Animation', name:'Orbit Studio', cat:'3D Animation Studio Website', color:'#8b5cf6', reel:'ai', video:''},
   // ---------- CUSTOM CODE (daily builds: add new ones here)
-  {id:'hearth', platform:'Custom Code', name:'Hearth & Bean', cat:'Coffee House Website', color:'#b9531f', reel:'browser', video:'', url:'https://coffee-shop.maxkafarati.workers.dev'}
+  {id:'hearth', platform:'Custom Code', name:'Hearth & Bean', cat:'Coffee House Website', color:'#b9531f', reel:'browser', video:'', url:'https://coffee-shop.maxkafarati.workers.dev'},
+  {id:'kafmax', platform:'Custom Code', name:'Kafmax Parfums', cat:'Perfume Store', color:'#c59a45', reel:'browser', video:'', url:'https://kafmax.maxkafarati.workers.dev'}
 ];
 
 /* Interior design — 6 showrooms (walk inside) */
